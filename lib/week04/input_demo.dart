@@ -22,7 +22,7 @@ class _InputDemoState extends State<InputDemo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Input Demo')),
+      appBar: AppBar(title: Text('Input Demo' , style: TextStyle(fontFamily: 'Schyler'),)),
       body: Column(
         children: [
           Padding(
