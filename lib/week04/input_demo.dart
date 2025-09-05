@@ -8,22 +8,44 @@ class InputDemo extends StatefulWidget {
 }
 
 class _InputDemoState extends State<InputDemo> {
-  String messge = '';
+  // state variable
+  String message = '';
+  TextEditingController tcName = TextEditingController();
+
+  // function
+  void updateText() {
+    setState(() {
+      message = tcName.text;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Input Demo')),
       body: Column(
         children: [
-          TextField(
-            onChanged: (String txt) {
-              // debugPrint(txt);
-              setState(() {
-                messge = txt;
-              });
-            },
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: TextField(
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Enter your name ',
+                suffixIcon: IconButton(
+                  onPressed: tcName.clear,
+                  icon: Icon(Icons.clear),
+                ),
+              ),
+              controller: tcName,
+            ),
           ),
-          Text(messge),
+          ElevatedButton(
+            // onpressed () => updateText(),
+            onPressed: updateText,
+            child: Text('OK'),
+          ),
+          SizedBox(height: 16),
+          Text(message),
         ],
       ),
     );
