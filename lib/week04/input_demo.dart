@@ -22,7 +22,9 @@ class _InputDemoState extends State<InputDemo> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Input Demo' , style: TextStyle(fontFamily: 'Schyler'),)),
+      appBar: AppBar(
+        title: Text('Input Demo'), 
+      ),
       body: Column(
         children: [
           Padding(
@@ -40,7 +42,6 @@ class _InputDemoState extends State<InputDemo> {
             ),
           ),
           ElevatedButton(
-            // onpressed () => updateText(),
             onPressed: updateText,
             child: Text('OK'),
           ),
